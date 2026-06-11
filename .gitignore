@@ -1,0 +1,42 @@
+public class Message {
+    private String messageID;
+    private String recipient;
+    private String messageContent;
+    private String flag; //
+    private String messageHash;
+
+    public Message(String messageID, String recipient, String messageContent, String flag) {
+        this.messageID = messageID;
+        this.recipient = recipient;
+        this.messageContent = messageContent;
+        this.flag = flag;
+        this.messageHash = createMessageHash(); // auto-generate hash
+    }
+
+    private String createMessageHash() {
+        String[] words = messageContent.split(" ");
+        String firstWord = words.length > 0? words[0] : "";
+        String lastWord = words.length > 1? words[words.length - 1] : firstWord;
+        return messageID + ":" + messageContent.length() + ":" + firstWord + lastWord;
+    }
+
+    public String getMessageID() {
+        return messageID;
+    }
+
+    public String getRecipient() {
+        return recipient;
+    }
+
+    public String getMessage() {
+        return messageContent;
+    }
+
+    public String getFlag() {
+        return flag;
+    }
+
+    public String getMessageHash() {
+        return messageHash;
+    }
+}
